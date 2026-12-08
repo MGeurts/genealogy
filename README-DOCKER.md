@@ -15,6 +15,13 @@ The Docker setup consists of:
 -   [Docker](https://docs.docker.com/get-docker/) (20.10 or higher)
 -   [Docker Compose](https://docs.docker.com/compose/install/) (2.0 or higher)
 
+## Deploy to a virtual server
+
+The community-maintained [Weeny Cloud deployment guide](https://weeny.cloud/recipes/genealogy)
+covers running the published Genealogy image behind private HTTPS with MySQL
+and a queue worker. It also explains how to register the first account, share
+a tree with relatives, and back up the database and uploads.
+
 ## Quick Start
 
 ### 1. Clone the Repository
