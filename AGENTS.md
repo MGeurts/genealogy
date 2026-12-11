@@ -4,7 +4,7 @@ This file is for coding agents working in this repo. Follow it literally.
 
 ## Project context
 
-- **<GENEALOGY> (`https://github.com/MGeurts/genealogy`) is a SaaS app**: a free and open-source family tree PHP application to record family members and their relationships, build with LARAVEL 13.
+- **<GENEALOGY> (`https://github.com/MGeurts/genealogy`) is a SaaS app**: a free and open-source family tree PHP application to record family members and their relationships, built with Laravel 13.
 - **Operate like a cofounder.** Optimize for user value and speed, without compromising basic maintainability.
 
 ## Non‑negotiables
@@ -97,7 +97,7 @@ This file is for coding agents working in this repo. Follow it literally.
 
 ## Tooling / definition of done
 
-- **Format:** `php vendor/bin/pint --parallel`
+- **Format:** `php vendor/bin/pint --dirty --format agent`
 - **Tests:** `php vendor/bin/pest --parallel` (use `--filter` when iterating)
 - **Sanity:** no debug helpers left behind; migrations reversible; UI remains accessible; minimal change set.
 
@@ -120,7 +120,7 @@ The Laravel Boost guidelines are specifically curated by Laravel maintainers for
 
 This application is a Laravel application and its main Laravel ecosystems package & versions are below. You are an expert with them all. Ensure you abide by these specific packages & versions.
 
-- php - 8.5.2
+- php - 8.5 (check `php --version` for the local patch version)
 - laravel/fortify (FORTIFY) - v1
 - laravel/framework (LARAVEL) - v13
 - laravel/prompts (PROMPTS) - v0
@@ -128,19 +128,19 @@ This application is a Laravel application and its main Laravel ecosystems packag
 - livewire/livewire (LIVEWIRE) - v4
 - larastan/larastan (LARASTAN) - v3
 - laravel/boost (BOOST) - v2
-- laravel/mcp (MCP) - v0
+- laravel/mcp (MCP) - v1
 - laravel/pint (PINT) - v1
 - laravel/sail (SAIL) - v1
-- pestphp/pest (PEST) - v4
-- phpunit/phpunit (PHPUNIT) - v12
+- pestphp/pest (PEST) - v5
+- phpunit/phpunit (PHPUNIT) - v13
 - tailwindcss (TAILWINDCSS) - v4
 
 ## Skills Activation
 
-This project has domain-specific skills available. You MUST activate the relevant skill whenever you work in that domain—don't wait until you're stuck.
+Discover skills in the agent skill catalog and local `**/skills/**` directories. Activate the relevant installed skill whenever you work in that domain. Skills are local and may differ between environments; use version-specific package documentation when a listed skill is unavailable.
 
 - `livewire-development` — Develops reactive Livewire 4 components. Activates when creating, updating, or modifying Livewire components; working with wire:model, wire:click, wire:loading, or any wire: directives; adding real-time updates, loading states, or reactivity; debugging component behavior; writing Livewire tests; or when the user mentions Livewire, component, counter, or reactive UI.
-- `pest-testing` — Tests applications using the Pest 4 PHP framework. Activates when writing tests, creating unit or feature tests, adding assertions, testing Livewire components, browser testing, debugging test failures, working with datasets or mocking; or when the user mentions test, spec, TDD, expects, assertion, coverage, or needs to verify functionality works.
+- `testing-best-practices` — Guides test design and review for this Pest application. Activates when writing tests, creating unit or feature tests, adding assertions, testing Livewire components, browser testing, debugging test failures, working with datasets or mocking; or when the user mentions test, spec, TDD, expects, assertion, coverage, or needs to verify functionality works.
 - `tailwindcss-development` — Styles applications using Tailwind CSS v4 utilities. Activates when adding styles, restyling components, working with gradients, spacing, layout, flex, grid, responsive design, dark mode, colors, typography, or borders; or when the user mentions CSS, styling, classes, Tailwind, restyle, hero section, cards, buttons, or any visual/UI changes.
 - `laravel-backup` — Configure and extend spatie/laravel-backup for database and file backups, cleanup strategies, health monitoring, and notifications. Activates when working with backup configuration, scheduling backups, creating custom cleanup strategies or health checks, customizing notifications, or when the user mentions backups, backup monitoring, backup cleanup, or spatie/laravel-backup.
 - `medialibrary-development` — Build and work with spatie/laravel-medialibrary features including associating files with Eloquent models, defining media collections and conversions, generating responsive images, and retrieving media URLs and paths.
@@ -176,7 +176,8 @@ This project has domain-specific skills available. You MUST activate the relevan
 
 # Laravel Boost
 
-- Laravel Boost is an MCP server that comes with powerful tools designed specifically for this application. Use them.
+- Prefer Laravel Boost tools when connected. When a tool is unavailable, inspect installed package sources or use the equivalent CLI command; do not assume every agent environment exposes Boost.
+- Use `php artisan list` and `php artisan <command> --help` when `list-artisan-commands` is unavailable. Use version-specific official documentation when `search-docs` is unavailable.
 
 ## Artisan
 
@@ -254,7 +255,7 @@ protected function isAccessible(User $user, ?string $path = null): bool
 
 # Test Enforcement
 
-- Every change must be programmatically tested. Write a new test or update an existing test, then run the affected tests to make sure they pass.
+- Add or update tests for behavior and logic changes when they provide meaningful regression coverage, then run the affected tests. Pure documentation, copy, styling, and layout-only changes do not require new tests; validate them with appropriate focused checks.
 - Run the minimum number of tests needed to ensure code quality and speed. Use `php artisan test --compact` with a specific filename or filter.
 
 === laravel/core rules ===
@@ -321,7 +322,7 @@ protected function isAccessible(User $user, ?string $path = null): bool
 
 ## Laravel 13 Structure
 
-- Since Laravel 12, middleware are no longer registered in `app/Http/Kernel.php`.
+- In this application, middleware are configured in `bootstrap/app.php`, not `app/Http/Kernel.php`.
 - Middleware are configured declaratively in `bootstrap/app.php` using `Application::configure()->withMiddleware()`.
 - `bootstrap/app.php` is the file to register middleware, exceptions, and routing files.
 - `bootstrap/providers.php` contains application specific service providers.
@@ -331,7 +332,7 @@ protected function isAccessible(User $user, ?string $path = null): bool
 ## Database
 
 - When modifying a column, the migration must include all of the attributes that were previously defined on the column. Otherwise, they will be dropped and lost.
-- Since version 12 Laravel allows limiting eagerly loaded records natively, without external packages: `$query->latest()->limit(10);`.
+- Laravel supports limiting eagerly loaded records natively, without external packages: `$query->latest()->limit(10);`.
 
 ### Models
 
@@ -350,8 +351,8 @@ protected function isAccessible(User $user, ?string $path = null): bool
 
 # Laravel Pint Code Formatter
 
-- If you have modified any PHP files, you must run `vendor/bin/pint --dirty --format agent` before finalizing changes to ensure your code matches the project's expected style.
-- Do not run `vendor/bin/pint --test --format agent`, simply run `vendor/bin/pint --format agent` to fix any formatting issues.
+- If you have modified any PHP files, you must run `php vendor/bin/pint --dirty --format agent` before finalizing changes to ensure your code matches the project's expected style.
+- Do not run `php vendor/bin/pint --test --format agent`, simply run `php vendor/bin/pint --format agent` to fix any formatting issues.
 
 === pest/core rules ===
 
@@ -361,7 +362,7 @@ protected function isAccessible(User $user, ?string $path = null): bool
 - Run tests: `php artisan test --compact` or filter: `php artisan test --compact --filter=testName`.
 - Do NOT delete tests without approval.
 - CRITICAL: ALWAYS use `search-docs` tool for version-specific Pest documentation and updated code examples.
-- IMPORTANT: Activate `pest-testing` every time you're working with a Pest or testing-related task.
+- IMPORTANT: Activate `testing-best-practices` every time you're working with a Pest or testing-related task.
 
 === tailwindcss/core rules ===
 
@@ -376,6 +377,6 @@ protected function isAccessible(User $user, ?string $path = null): bool
 ## Media Library
 
 - `spatie/laravel-medialibrary` associates files with Eloquent models, with support for collections, conversions, and responsive images.
-- Always activate the `medialibrary-development` skill when working with media uploads, conversions, collections, responsive images, or any code that uses the `HasMedia` interface or `InteractsWithMedia` trait.
+- Use the `medialibrary-development` skill when installed, otherwise version-specific package documentation, when working with media uploads, conversions, collections, responsive images, or any code that uses the `HasMedia` interface or `InteractsWithMedia` trait.
 
 </laravel-boost-guidelines>
