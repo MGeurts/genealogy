@@ -9,14 +9,14 @@
         "@tailwindcss/forms": "^0.5",
         "@tailwindcss/typography": "^0.5",
         "@tailwindcss/vite": "^4.3",
-        "axios": "^1.21",
-        "concurrently": "^10.0",
+        "axios": "^1.23",
+        "concurrently": "^10.1",
         "laravel-vite-plugin": "^3.2",
         "prettier": "^3.10",
         "prettier-plugin-blade": "^3.3",
         "prettier-plugin-tailwindcss": "^0.8",
         "tailwindcss": "^4.3",
-        "vite": "^8.3"
+        "vite": "^8.4"
     },
     "$schema": "https://www.schemastore.org/package.json"
 }

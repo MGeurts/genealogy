@@ -25,9 +25,6 @@ new class extends Component
 
     public ?TemporaryUploadedFile $file = null;
 
-    /** @var array{success: bool, individuals_imported?: int, families_imported?: int, team?: string, error?: string}|null */
-    public ?array $result = null;
-
     // -----------------------------------------------------------------------
     public function mount(): void
     {
@@ -65,7 +62,7 @@ new class extends Component
                 // Import from ZIP (with media)
                 $tempPath = $this->file->getRealPath();
 
-                $this->result = $importer->importFromZip($tempPath);
+                $result = $importer->importFromZip($tempPath);
             } else {
                 // Import from GEDCOM text
                 $content = file_get_contents($this->file->getRealPath());
@@ -80,24 +77,23 @@ new class extends Component
                     throw new Exception('File contains potentially dangerous content.');
                 }
 
-                $this->result = $importer->import($content);
+                $result = $importer->import($content);
             }
 
-            if ($this->result['success']) {
+            if ($result['success']) {
                 // Safely access array offsets with null coalescing
-                $individualsImported = $this->result['individuals_imported'] ?? 0;
-                $familiesImported    = $this->result['families_imported'] ?? 0;
-                $teamName            = $this->result['team'] ?? 'team';
+                $individualsImported = $result['individuals_imported'] ?? 0;
+                $familiesImported    = $result['families_imported'] ?? 0;
+                $teamName            = e($result['team'] ?? 'team');
 
                 $this->toast()->success('Success', "Imported {$individualsImported} individuals and {$familiesImported} families into {$teamName}.")->send();
 
-                $this->redirect('/search');
+                $this->redirectRoute('people.search');
             } else {
-                $errorMessage = $this->result['error'] ?? 'Unknown error occurred';
-                $this->toast()->error('Error', $errorMessage)->send();
+                $this->toast()->error(__('app.error'), __('gedcom.import_failed'))->send();
             }
         } catch (Exception $e) {
-            $this->toast()->error('Import Error', $e->getMessage())->send();
+            $this->toast()->error(__('app.error'), __('gedcom.import_failed'))->send();
 
             // Log detailed error for debugging
             logger()->error('GEDCOM Import failed', [

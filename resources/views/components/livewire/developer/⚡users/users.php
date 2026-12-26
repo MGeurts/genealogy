@@ -76,9 +76,9 @@ new class extends Component implements HasActions, HasSchemas, HasTable
                     ->getStateUsing(fn (User $record) => $record->personalTeam()->name),
                 TextColumn::make('teams')
                     ->label(__('team.teams'))
-                    ->getStateUsing(fn (User $record): string => implode('<br/>', $record->allTeams()->where('personal_team', false)->pluck(['name'])->toArray()))
+                    ->getStateUsing(fn (User $record): array => $record->allTeams()->where('personal_team', false)->pluck('name')->all())
                     ->verticallyAlignStart()
-                    ->html(),
+                    ->listWithLineBreaks(),
                 TextColumn::make('language')
                     ->label(__('user.language'))
                     ->verticallyAlignStart()

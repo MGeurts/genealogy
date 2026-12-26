@@ -31,11 +31,11 @@ test('deleting a couple is forbidden without the couple:delete permission', func
     // Each call uses a fresh component instance: a forbidden response does not
     // return a valid updated snapshot to chain a second call from.
     Livewire::test('people::partners', ['person' => $person])
-        ->call('confirm', $couple->id, $partner->name)
+        ->call('confirm', $couple->id)
         ->assertForbidden();
 
     Livewire::test('people::partners', ['person' => $person])
-        ->call('delete', ['id' => $couple->id, 'name' => $partner->name])
+        ->call('delete', $couple->id)
         ->assertForbidden();
 
     // Nothing should have changed
@@ -47,8 +47,8 @@ test('a user with the couple:delete permission can delete a couple', function ()
     $manager = $this->memberWithRole('manager');
     $this->actingAs($manager);
 
-    $person  = Person::factory()->create(['team_id' => $manager->current_team_id]);
-    $partner = Person::factory()->create(['team_id' => $manager->current_team_id]);
+    $person  = Person::factory()->create(['team_id' => $manager->current_team_id, 'surname' => "O'Hara"]);
+    $partner = Person::factory()->create(['team_id' => $manager->current_team_id, 'surname' => "O'Hara"]);
 
     $couple = Couple::factory()->create([
         'person1_id' => $person->id,
@@ -57,7 +57,10 @@ test('a user with the couple:delete permission can delete a couple', function ()
     ]);
 
     Livewire::test('people::partners', ['person' => $person])
-        ->call('delete', ['id' => $couple->id, 'name' => $partner->name])
+        ->assertSeeHtml('wire:click="confirm(' . $couple->id . ')"')
+        ->call('confirm', $couple->id)
+        ->assertDispatched('ts-ui:dialog', hooks: ['ok' => ['method' => 'delete', 'params' => $couple->id]])
+        ->call('delete', $couple->id)
         ->assertOk()
         ->assertDispatched('couple_deleted');
 

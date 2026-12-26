@@ -104,7 +104,7 @@ new class extends Component
                 'couples_count'     => $this->teamCouples->count(),
             ]);
 
-            $this->toast()->error(__('app.error'), __('gedcom.export_failed') . ': ' . $e->getMessage())->send();
+            $this->toast()->error(__('app.error'), __('gedcom.export_failed'))->send();
 
             return null;
         }

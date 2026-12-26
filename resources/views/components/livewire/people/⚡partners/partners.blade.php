@@ -40,7 +40,7 @@
                             @foreach ($person->couples->sortBy('date_start') as $couple)
                                 <x-ts-dropdown.items
                                     class="text-red-600! dark:text-red-400!"
-                                    wire:click="confirm({{ $couple->id }} , '{{ $couple->name }}')"
+                                    wire:click="confirm({{ $couple->id }})"
                                     title="{{ __('person.delete_relationship') }}"
                                 >
                                     <x-ts-icon icon="tabler.trash" class="mr-2 inline-block size-5" />
