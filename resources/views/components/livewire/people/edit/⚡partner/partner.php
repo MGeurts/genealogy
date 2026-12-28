@@ -7,6 +7,7 @@ use App\Livewire\Traits\TrimStringsAndConvertEmptyStringsToNull;
 use App\Models\Couple;
 use App\Models\Person;
 use Illuminate\Support\Collection;
+use Illuminate\Validation\Rule;
 use Livewire\Component;
 use TallStackUi\Traits\Interactions;
 
@@ -91,7 +92,11 @@ new class extends Component
     protected function rules(): array
     {
         return [
-            'partner_id' => ['required', 'integer', 'exists:people,id'],
+            'partner_id' => [
+                'required',
+                'integer',
+                Rule::exists('people', 'id')->where('team_id', $this->person->team_id)->withoutTrashed(),
+            ],
             'date_start' => ['nullable', 'date_format:Y-m-d', 'before_or_equal:today', 'before:date_end'],
             'date_end'   => ['nullable', 'date_format:Y-m-d', 'before_or_equal:today', 'after:date_start'],
             'is_married' => ['nullable', 'boolean'],

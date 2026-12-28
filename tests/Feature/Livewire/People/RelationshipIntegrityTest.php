@@ -9,6 +9,49 @@ use Livewire\Livewire;
 
 uses(Illuminate\Foundation\Testing\RefreshDatabase::class);
 
+test('partner edits reject unavailable people without changing either partner', function (bool $reverse, string $reason): void {
+    $editor = test()->memberWithRole('editor');
+    test()->actingAs($editor);
+
+    $team        = ['team_id' => $editor->current_team_id];
+    $first       = Person::factory()->create($team);
+    $second      = Person::factory()->create($team);
+    $candidateId = match ($reason) {
+        'deleted' => Person::factory()->create($team + ['deleted_at' => now()])->id,
+        'foreign' => Person::factory()->create(['team_id' => Team::factory()->create()->id])->id,
+        'missing' => 0,
+    };
+    $partners = ['person1_id' => $first->id, 'person2_id' => $second->id];
+    $couple   = Couple::factory()->create($team + $partners + ['date_start' => '2005-01-01', 'date_end' => '2015-01-01']);
+
+    Livewire::test('people::edit.partner', ['person' => $reverse ? $second : $first, 'couple' => $couple])
+        ->set('partner_id', $candidateId)
+        ->call('savePartner')
+        ->assertHasErrors(['partner_id' => 'exists'])
+        ->assertNotDispatched('couple_updated');
+
+    test()->assertDatabaseHas('couples', ['id' => $couple->id] + $partners);
+})->with([false, true])->with(['foreign', 'deleted', 'missing']);
+
+test('the couples tab hides existing links outside the team in either position', function (): void {
+    $editor = test()->memberWithRole('editor');
+    test()->actingAs($editor);
+
+    $team    = ['team_id' => $editor->current_team_id];
+    $first   = Person::factory()->create($team + ['firstname' => 'LocalPartner']);
+    $second  = Person::factory()->create($team);
+    $foreign = Person::factory()->create(['team_id' => Team::factory()->create()->id, 'firstname' => 'ForeignPartner']);
+
+    foreach ([[$first, $second], [$first, $foreign], [$foreign, $second]] as [$left, $right]) {
+        Couple::factory()->create($team + ['person1_id' => $left->id, 'person2_id' => $right->id]);
+    }
+
+    Livewire::test('livewire::team')
+        ->set('activeTab', 'couples')
+        ->assertSee('LocalPartner')
+        ->assertDontSee('ForeignPartner');
+});
+
 test('an editor cannot link a father, mother, or partner from another team', function (): void {
     $editor = $this->memberWithRole('editor');
     $this->actingAs($editor);

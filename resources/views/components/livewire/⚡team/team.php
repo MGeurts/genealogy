@@ -174,6 +174,8 @@ new class extends Component
             ->join('people as p1', 'couples.person1_id', '=', 'p1.id')
             ->join('people as p2', 'couples.person2_id', '=', 'p2.id')
             ->where('couples.team_id', $teamId)
+            ->whereColumn('p1.team_id', 'couples.team_id')
+            ->whereColumn('p2.team_id', 'couples.team_id')
             ->whereNull('p1.deleted_at')
             ->whereNull('p2.deleted_at')
             ->select(
