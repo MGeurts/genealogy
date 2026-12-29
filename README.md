@@ -4,8 +4,10 @@
 > Please refrain from submitting AI-generated security advisories for this project.
 >
 > Genealogy is a non-commercial hobby project I created to explore how to work with tree structures recursively in Laravel.
+>
+> Thank you for your understanding.
 
-Thank you for your understanding.
+<img src="./docs/red-divider.svg" width="100%" height="3" alt="" />
 
 <p align="center"><img src="https://genealogy.kreaweb.be/img/genealogy.svg" width="300px" alt="Genealogy"/></p>
 
