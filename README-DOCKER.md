@@ -331,6 +331,8 @@ For production deployment:
     # Edit .env.production with production settings
     ```
 
+   Set `APP_ENV=production`, `APP_DEBUG=false` and `APP_URL` to the public HTTPS URL. Starting with v6.7.2, only the configured hostname is trusted in production. Forward that hostname from your reverse proxy and use it for health checks. Redirect aliases at the proxy.
+
 3. Run with production environment:
     ```bash
     docker run -d \

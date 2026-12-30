@@ -14,6 +14,8 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        $middleware->trustHosts(subdomains: false);
+
         $middleware->web(append : [
             App\Http\Middleware\Localization::class,
             App\Http\Middleware\RestoreCurrentTeam::class,

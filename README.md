@@ -411,6 +411,8 @@ npm run build
 
 Production deployments must use HTTPS with `APP_ENV=production`, `APP_DEBUG=false`, and an `APP_URL` that matches the public HTTPS URL. Store the database, uploaded files, and backups on persistent storage outside the deployment artifact.
 
+Starting with v6.7.2, production requests must use the exact hostname from `APP_URL`. Configure reverse proxies and health checks accordingly. Redirect aliases and subdomains to the public URL at the web server.
+
 Apply schema changes with the non-destructive migration command:
 
 ```bash

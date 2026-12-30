@@ -2,6 +2,15 @@
 
 # How to Update Your Local Laravel Project to the Latest Version
 
+## Before upgrading to v6.7.2 or later
+
+Production requests must use the exact hostname in `APP_URL`, including requests to `/up`. Subdomains are not implicitly trusted.
+
+1. Set `APP_ENV=production` and set `APP_URL` to the public HTTPS URL.
+2. Reject unknown hosts at the reverse proxy before forwarding requests. Redirect known aliases to the public URL.
+3. Configure health checks to send the public hostname in the `Host` header, even when connecting to an internal address.
+4. After upgrading, rebuild any cached configuration with `php artisan config:cache`. Verify that `/up` succeeds and that password reset emails link to the public URL.
+
 ## ✅ If Your Local Copy Is a Git Clone of the Repo
 
 1. **Open terminal** in your project directory:

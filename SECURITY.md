@@ -1,3 +1,12 @@
+> [!CAUTION]
+> **A request to security researchers**
+>
+> Please refrain from submitting AI-generated security advisories for this project.
+>
+> Genealogy is a non-commercial hobby project I created to explore how to work with tree structures recursively in Laravel.
+>
+> Thank you for your understanding.
+
 # Security Policy
 
 ## Supported Versions
@@ -17,8 +26,8 @@ Please update to the most recent release to ensure you receive the latest securi
 If you discover a security vulnerability, please **do not** create a public GitHub issue.  
 Instead, report it privately via one of the following methods:
 
--   **GitHub Security Advisories** (preferred): [Open a new draft advisory](../../security/advisories/new)
--   **Email**: bin@kreaweb.be
+- **GitHub Security Advisories** (preferred): [Open a new draft advisory](../../security/advisories/new)
+- **Email**: bin@kreaweb.be
 
 When reporting, please include:
 
@@ -44,9 +53,9 @@ When reporting, please include:
 
 We value responsible disclosure and will credit all verified security researchers in:
 
--   The GitHub Security Advisory.
--   This repository’s `SECURITY.md` acknowledgements section.
--   CVE records (if a CVE is issued).
+- The GitHub Security Advisory.
+- This repository’s `SECURITY.md` acknowledgements section.
+- CVE records (if a CVE is issued).
 
 ---
 
@@ -54,7 +63,8 @@ We value responsible disclosure and will credit all verified security researcher
 
 We thank the following security researchers for their responsible disclosure and contributions:
 
--   _Adrian (@eternalvalhalla)_
+- _Adrian (@eternalvalhalla)_
+- _@homkafle_
 
 ---
 
